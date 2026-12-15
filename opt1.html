@@ -32,7 +32,7 @@
   }
   .back:hover { color: #8fb4ff; }
 
-  .title-row { display: flex; align-items: center; gap: 1rem; margin-bottom: .5rem; }
+  .title-row { display: flex; align-items: center; gap: 1rem; margin-bottom: 2.25rem; }
   .badge {
     flex: 0 0 auto;
     width: 44px; height: 44px;
@@ -51,12 +51,6 @@
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
-  }
-  .sub {
-    color: #7d86a0;
-    font-size: .88rem;
-    line-height: 1.5;
-    margin-bottom: 2.25rem;
   }
 
   .dropdowns { display: flex; flex-direction: column; gap: .75rem; }
@@ -101,15 +95,25 @@
 
   .content {
     padding: 0 1.2rem 1.1rem 2.6rem;
-    font-size: .85rem;
-    color: #9aa3b8;
-    line-height: 1.55;
   }
 
-  .placeholder {
-    font-style: italic;
-    opacity: .65;
-    padding: .2rem 0;
+  .go {
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    padding: .55rem 1rem;
+    border-radius: 10px;
+    text-decoration: none;
+    font-size: .85rem;
+    font-weight: 600;
+    color: #0b0e16;
+    background: linear-gradient(135deg, #8fb4ff, #c39bff);
+    box-shadow: 0 4px 14px -4px rgba(143,180,255,.6);
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .go:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 20px -6px rgba(143,180,255,.8);
   }
 </style>
 </head>
@@ -122,40 +126,50 @@
     <span class="badge">01</span>
     <h1>Giveaway / Prize Draw</h1>
   </div>
-  <p class="sub">"You've been selected to win" — claim requires a survey or "shipping fee," harvesting credentials or card data.</p>
 
   <div class="dropdowns">
 
     <details class="example-group">
       <summary>
         <span class="dot"></span>
-        Example 1 — iPhone giveaway
+        iPhone Giveaways
         <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 6l6 6-6 6"/></svg>
       </summary>
       <div class="content">
-        <p class="placeholder">Example page coming later.</p>
+        <a class="go" href="opt1a.html">Open example →</a>
       </div>
     </details>
 
     <details class="example-group">
       <summary>
         <span class="dot"></span>
-        Example 2 — Gift card "shipping fee"
+        $5,000 Gift / Cash Prize
         <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 6l6 6-6 6"/></svg>
       </summary>
       <div class="content">
-        <p class="placeholder">Example page coming later.</p>
+        <a class="go" href="opt1b.html">Open example →</a>
       </div>
     </details>
 
     <details class="example-group">
       <summary>
         <span class="dot"></span>
-        Example 3 — Survey-to-claim
+        Car Giveaways
         <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 6l6 6-6 6"/></svg>
       </summary>
       <div class="content">
-        <p class="placeholder">Example page coming later.</p>
+        <a class="go" href="opt1c.html">Open example →</a>
+      </div>
+    </details>
+
+    <details class="example-group">
+      <summary>
+        <span class="dot"></span>
+        iPhone + Car + Cash Giveaway
+        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 6l6 6-6 6"/></svg>
+      </summary>
+      <div class="content">
+        <a class="go" href="opt1d.html">Open example →</a>
       </div>
     </details>
 
