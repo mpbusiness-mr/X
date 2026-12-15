@@ -1,365 +1,282 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>iPhone 17 Pro Giveaway — Claim Your Prize</title>
+<title>Mega Giveaway — iPhone + Car + Cash</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
 
   body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    background: #f2f4f8;
-    color: #1a1d26;
-    line-height: 1.5;
-  }
-
-  /* Top announcement bar */
-  .topbar {
-    background: linear-gradient(90deg, #0a84ff, #5e5ce6);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Arabic", Arial, sans-serif;
+    background: radial-gradient(circle at 50% 0%, #0d214f 0%, #040814 70%);
     color: #fff;
-    text-align: center;
-    font-size: .82rem;
-    font-weight: 600;
-    padding: .55rem 1rem;
-    letter-spacing: .02em;
-  }
-
-  /* Header */
-  header {
-    background: #fff;
-    border-bottom: 1px solid #e4e7ee;
-    padding: .9rem 1.25rem;
+    min-height: 100vh;
     display: flex;
+    flex-direction: column;
     align-items: center;
-    justify-content: center;
-    gap: .5rem;
-    font-weight: 700;
-    font-size: 1.05rem;
-  }
-  header .logo {
-    width: 26px; height: 26px;
-    border-radius: 7px;
-    background: linear-gradient(135deg, #0a84ff, #5e5ce6);
-    display: grid; place-items: center;
-    color: #fff; font-size: .8rem; font-weight: 800;
+    padding: 1.25rem 1rem 4rem;
   }
 
-  .wrap { max-width: 640px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+  .wrap { width: 100%; max-width: 520px; }
 
-  /* Hero */
-  .hero {
-    background: #fff;
+  .poster-box {
+    width: 100%;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 18px 50px -10px rgba(255, 196, 0, 0.25), 0 0 0 1px rgba(255,255,255,0.12);
+    margin-bottom: 1rem;
+    background: #0a1633;
+  }
+  .poster-box img { width: 100%; display: block; height: auto; }
+
+  .card {
+    background: linear-gradient(160deg, rgba(19, 34, 74, 0.92), rgba(8, 14, 34, 0.95));
+    border: 1px solid rgba(255, 204, 0, 0.3);
     border-radius: 20px;
-    padding: 1.75rem 1.5rem;
+    padding: 1.4rem 1.2rem;
+    box-shadow: 0 12px 35px -8px rgba(0, 0, 0, 0.7);
     text-align: center;
-    box-shadow: 0 8px 30px -12px rgba(10,132,255,.25);
-    border: 1px solid #e4e7ee;
   }
-  .hero .eyebrow {
+
+  .badge {
     display: inline-block;
-    font-size: .72rem;
-    font-weight: 700;
-    letter-spacing: .1em;
-    text-transform: uppercase;
-    color: #0a84ff;
-    background: #e8f2ff;
-    padding: .35rem .7rem;
-    border-radius: 999px;
-    margin-bottom: .9rem;
-  }
-  .hero h1 {
-    font-size: clamp(1.5rem, 4vw, 2rem);
+    background: linear-gradient(135deg, #ffe066, #f59f00);
+    color: #121824;
     font-weight: 800;
-    letter-spacing: -0.02em;
-    margin-bottom: .5rem;
-  }
-  .hero p {
-    color: #5a6172;
-    font-size: .95rem;
-    margin-bottom: 1.25rem;
+    font-size: 0.75rem;
+    padding: 0.32rem 0.8rem;
+    border-radius: 999px;
+    margin-bottom: 0.75rem;
   }
 
-  /* Phone visual */
-  .phone {
-    width: 150px;
-    height: 290px;
-    margin: 0 auto 1.25rem;
-    border-radius: 26px;
-    background: linear-gradient(160deg, #1c1f2b, #0d0f16);
-    padding: 8px;
-    box-shadow: 0 18px 40px -14px rgba(0,0,0,.45);
-    position: relative;
-  }
-  .phone::before {
-    content: "";
-    position: absolute;
-    top: 16px; left: 50%;
-    transform: translateX(-50%);
-    width: 54px; height: 16px;
-    background: #0d0f16;
-    border-radius: 999px;
-    z-index: 2;
-  }
-  .screen {
-    width: 100%; height: 100%;
-    border-radius: 20px;
-    background: linear-gradient(160deg, #3a7bd5, #7b5ce6 55%, #e85d9c);
-    display: grid;
-    place-items: center;
-    color: #fff;
+  h1 {
+    font-size: clamp(1.3rem, 4vw, 1.7rem);
     font-weight: 800;
-    font-size: 1.05rem;
-    text-align: center;
-    padding: 1rem;
+    background: linear-gradient(90deg, #ffffff 0%, #ffd43b 60%, #ffa94d 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    margin-bottom: 0.45rem;
   }
 
-  /* Countdown */
-  .countdown {
-    display: flex;
-    justify-content: center;
-    gap: .5rem;
-    margin-bottom: 1.25rem;
+  .sub {
+    color: #b5c2e0;
+    font-size: 0.88rem;
+    line-height: 1.5;
+    margin-bottom: 1rem;
   }
+
+  .countdown { display: flex; justify-content: center; gap: 0.5rem; margin-bottom: 1.1rem; }
   .cd-box {
-    background: #1a1d26;
-    color: #fff;
+    background: rgba(0, 0, 0, 0.45);
+    border: 1px solid rgba(255, 204, 0, 0.25);
     border-radius: 10px;
-    padding: .45rem .6rem;
-    min-width: 52px;
+    padding: 0.4rem 0.6rem;
+    min-width: 56px;
     text-align: center;
   }
-  .cd-box .n { font-size: 1.05rem; font-weight: 800; font-variant-numeric: tabular-nums; }
-  .cd-box .l { font-size: .58rem; text-transform: uppercase; letter-spacing: .08em; opacity: .7; }
+  .cd-box .n { font-size: 1.05rem; font-weight: 800; color: #ffd43b; font-variant-numeric: tabular-nums; }
+  .cd-box .l { font-size: 0.56rem; text-transform: uppercase; color: #8fa3cc; }
 
-  /* CTA */
+  .steps {
+    text-align: left;
+    background: rgba(255, 255, 255, 0.04);
+    border-radius: 12px;
+    padding: 0.8rem 1rem;
+    margin-bottom: 1.1rem;
+    font-size: 0.83rem;
+    color: #dce4f7;
+  }
+  html[dir="rtl"] .steps { text-align: right; }
+  .steps li { margin-left: 1.1rem; margin-bottom: 0.25rem; }
+  html[dir="rtl"] .steps li { margin-left: 0; margin-right: 1.1rem; }
+
   .cta {
     display: block;
     width: 100%;
-    background: linear-gradient(135deg, #0a84ff, #5e5ce6);
-    color: #fff;
-    font-size: 1.02rem;
-    font-weight: 700;
-    padding: 1rem;
+    background: linear-gradient(135deg, #ffe066, #f59f00);
+    color: #121824;
+    font-size: 1rem;
+    font-weight: 800;
+    padding: 0.95rem 1rem;
     border-radius: 14px;
     border: none;
     cursor: pointer;
     text-decoration: none;
-    text-align: center;
-    box-shadow: 0 10px 24px -8px rgba(10,132,255,.55);
-    transition: transform .15s ease, box-shadow .15s ease;
+    box-shadow: 0 10px 25px -6px rgba(245, 159, 0, 0.65);
+    transition: transform 0.15s ease;
   }
-  .cta:hover { transform: translateY(-2px); box-shadow: 0 14px 30px -8px rgba(10,132,255,.7); }
+  .cta:hover { transform: translateY(-2px); }
 
-  .trust {
-    display: flex;
-    justify-content: center;
-    gap: 1.25rem;
-    margin-top: 1rem;
-    font-size: .76rem;
-    color: #7a8194;
-  }
-  .trust span { display: inline-flex; align-items: center; gap: .3rem; }
+  .form-box { margin-top: 1.1rem; text-align: left; display: none; }
+  html[dir="rtl"] .form-box { text-align: right; }
 
-  /* Winners */
-  .section-title {
-    font-size: 1rem;
-    font-weight: 700;
-    margin: 1.75rem 0 .75rem;
+  label { display: block; font-size: 0.76rem; font-weight: 600; color: #ffd43b; margin-bottom: 0.25rem; }
+  input {
+    width: 100%;
+    padding: 0.68rem 0.8rem;
+    border: 1px solid rgba(255,255,255,0.18);
+    border-radius: 10px;
+    font-size: 0.88rem;
+    margin-bottom: 0.8rem;
+    background: rgba(0,0,0,0.35);
+    color: #fff;
   }
-  .winners {
-    background: #fff;
-    border-radius: 16px;
-    border: 1px solid #e4e7ee;
-    overflow: hidden;
-  }
-  .winner {
-    display: flex;
-    align-items: center;
-    gap: .75rem;
-    padding: .8rem 1rem;
-    border-bottom: 1px solid #f0f2f6;
-    font-size: .86rem;
-  }
-  .winner:last-child { border-bottom: none; }
-  .avatar {
-    width: 34px; height: 34px;
-    border-radius: 50%;
-    display: grid; place-items: center;
-    font-weight: 700; font-size: .8rem; color: #fff;
-    flex: 0 0 auto;
-  }
-  .winner .name { font-weight: 600; }
-  .winner .meta { color: #7a8194; font-size: .78rem; }
-  .winner .when { margin-left: auto; color: #9aa1b2; font-size: .76rem; white-space: nowrap; }
+  input::placeholder { color: #6e7ea3; }
 
-  /* FAQ */
-  .faq { margin-top: .5rem; }
-  details.faq-item {
-    background: #fff;
-    border: 1px solid #e4e7ee;
-    border-radius: 12px;
-    margin-bottom: .5rem;
-    overflow: hidden;
-  }
-  details.faq-item summary {
-    list-style: none;
-    cursor: pointer;
-    padding: .85rem 1rem;
-    font-size: .88rem;
+  .success {
+    display: none;
+    margin-top: 0.75rem;
+    background: rgba(34, 197, 94, 0.16);
+    border: 1px solid rgba(34, 197, 94, 0.4);
+    color: #86efac;
+    padding: 0.8rem 1rem;
+    border-radius: 10px;
+    font-size: 0.84rem;
     font-weight: 600;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-  details.faq-item summary::-webkit-details-marker { display: none; }
-  details.faq-item summary::after { content: "+"; color: #0a84ff; font-size: 1.1rem; }
-  details.faq-item[open] summary::after { content: "–"; }
-  details.faq-item .a {
-    padding: 0 1rem 1rem;
-    font-size: .83rem;
-    color: #5a6172;
   }
 
-  footer {
-    text-align: center;
-    font-size: .72rem;
-    color: #9aa1b2;
-    margin-top: 2rem;
-    padding: 0 1rem;
-  }
+  footer { margin-top: 1.4rem; font-size: 0.7rem; color: #6e7ea3; text-align: center; }
 </style>
 </head>
 <body>
 
-  <div class="topbar">🔥 LIMITED TIME: iPhone 17 Pro Giveaway — Ends Tonight</div>
-
-  <header>
-    <span class="logo">G</span>
-    GadgetGiveaway
-  </header>
-
-  <div class="wrap">
-
-    <section class="hero">
-      <span class="eyebrow">Verified Giveaway</span>
-      <h1>Win an iPhone 17 Pro Max</h1>
-      <p>You've been selected to claim a brand-new iPhone 17 Pro Max (256GB). Only a few spots remain in today's draw.</p>
-
-      <div class="phone">
-        <div class="screen">iPhone 17 Pro</div>
-      </div>
-
-      <div class="countdown" id="countdown">
-        <div class="cd-box"><div class="n" id="cd-h">00</div><div class="l">Hours</div></div>
-        <div class="cd-box"><div class="n" id="cd-m">00</div><div class="l">Mins</div></div>
-        <div class="cd-box"><div class="n" id="cd-s">00</div><div class="l">Secs</div></div>
-      </div>
-
-      <a class="cta" href="#claim">Claim Your iPhone Now</a>
-
-      <div class="trust">
-        <span>🔒 Secure</span>
-        <span>✅ Verified</span>
-        <span>🚚 Free Shipping</span>
-      </div>
-    </section>
-
-    <h2 class="section-title">Recent Winners</h2>
-    <div class="winners">
-      <div class="winner">
-        <div class="avatar" style="background:#0a84ff">JM</div>
-        <div>
-          <div class="name">Jessica M.</div>
-          <div class="meta">iPhone 17 Pro Max · Texas</div>
-        </div>
-        <div class="when">2 min ago</div>
-      </div>
-      <div class="winner">
-        <div class="avatar" style="background:#5e5ce6">DR</div>
-        <div>
-          <div class="name">Daniel R.</div>
-          <div class="meta">iPhone 17 Pro · Ohio</div>
-        </div>
-        <div class="when">11 min ago</div>
-      </div>
-      <div class="winner">
-        <div class="avatar" style="background:#e85d9c">AK</div>
-        <div>
-          <div class="name">Amara K.</div>
-          <div class="meta">iPhone 17 Pro Max · Florida</div>
-        </div>
-        <div class="when">27 min ago</div>
-      </div>
-    </div>
-
-    <h2 class="section-title" id="claim">Claim Your Prize</h2>
-    <div class="hero" style="text-align:left">
-      <p style="margin-bottom:1rem;color:#5a6172;font-size:.88rem">
-        To release your iPhone, we need to confirm your delivery details and cover the small insured shipping fee.
-      </p>
-      <form onsubmit="event.preventDefault(); document.getElementById('done').style.display='block';">
-        <label style="display:block;font-size:.78rem;font-weight:600;margin-bottom:.3rem">Full Name</label>
-        <input type="text" placeholder="Jane Doe" style="width:100%;padding:.7rem .85rem;border:1px solid #d7dbe6;border-radius:10px;font-size:.9rem;margin-bottom:.9rem">
-
-        <label style="display:block;font-size:.78rem;font-weight:600;margin-bottom:.3rem">Email Address</label>
-        <input type="email" placeholder="jane@example.com" style="width:100%;padding:.7rem .85rem;border:1px solid #d7dbe6;border-radius:10px;font-size:.9rem;margin-bottom:.9rem">
-
-        <label style="display:block;font-size:.78rem;font-weight:600;margin-bottom:.3rem">Shipping Address</label>
-        <input type="text" placeholder="123 Main St, City, State" style="width:100%;padding:.7rem .85rem;border:1px solid #d7dbe6;border-radius:10px;font-size:.9rem;margin-bottom:.9rem">
-
-        <label style="display:block;font-size:.78rem;font-weight:600;margin-bottom:.3rem">Card Number (for $1.95 shipping)</label>
-        <input type="text" placeholder="•••• •••• •••• ••••" style="width:100%;padding:.7rem .85rem;border:1px solid #d7dbe6;border-radius:10px;font-size:.9rem;margin-bottom:1.1rem">
-
-        <button class="cta" type="submit" style="font-size:.95rem">Confirm & Ship My iPhone</button>
-      </form>
-
-      <div id="done" style="display:none;margin-top:1rem;background:#e8f7ee;border:1px solid #b7e6c9;color:#1a7f4b;padding:.9rem 1rem;border-radius:10px;font-size:.86rem;font-weight:600">
-        ✅ Your claim has been received. Check your email for next steps.
-      </div>
-    </div>
-
-    <h2 class="section-title">Frequently Asked Questions</h2>
-    <div class="faq">
-      <details class="faq-item">
-        <summary>Is this giveaway really free?</summary>
-        <div class="a">Yes — winners only cover a small insured shipping fee to release their device.</div>
-      </details>
-      <details class="faq-item">
-        <summary>How long does shipping take?</summary>
-        <div class="a">Most winners receive their device within 3–5 business days.</div>
-      </details>
-      <details class="faq-item">
-        <summary>Why was I selected?</summary>
-        <div class="a">You were entered into our promotional draw automatically based on recent activity.</div>
-      </details>
-    </div>
-
+<div class="wrap">
+  <div class="poster-box">
+    <img id="poster-img" src="opt1d-en.jpg" alt="Mega Giveaway">
   </div>
 
-  <footer>
-    This is a simulated page for security-awareness training. Do not enter real payment information.
-  </footer>
+  <div class="card">
+    <span class="badge" id="t-badge">MEGA GIVEAWAY</span>
+    <h1 id="t-title">Win iPhone 18 Pro + Car + $5,000 Cash!</h1>
+    <p class="sub" id="t-sub">The ultimate prize bundle. Click Participate below to lock in your entry before the timer ends.</p>
 
-  <script>
-    // Simple countdown to end of day
-    (function () {
-      const end = new Date();
-      end.setHours(23, 59, 59, 999);
-      function tick() {
-        const now = new Date();
-        let diff = Math.max(0, end - now);
-        const h = Math.floor(diff / 3.6e6);
-        const m = Math.floor((diff % 3.6e6) / 6e4);
-        const s = Math.floor((diff % 6e4) / 1000);
-        document.getElementById('cd-h').textContent = String(h).padStart(2, '0');
-        document.getElementById('cd-m').textContent = String(m).padStart(2, '0');
-        document.getElementById('cd-s').textContent = String(s).padStart(2, '0');
-      }
-      tick();
-      setInterval(tick, 1000);
-    })();
-  </script>
+    <div class="countdown">
+      <div class="cd-box"><div class="n" id="cd-h">00</div><div class="l" id="t-h">Hours</div></div>
+      <div class="cd-box"><div class="n" id="cd-m">00</div><div class="l" id="t-m">Mins</div></div>
+      <div class="cd-box"><div class="n" id="cd-s">00</div><div class="l" id="t-s">Secs</div></div>
+    </div>
 
+    <button class="cta" id="t-btn" onclick="showForm()">Participate Now →</button>
+
+    <div class="form-box" id="form-box">
+      <label id="l-name">Full Name</label>
+      <input type="text" placeholder="Jane Doe">
+
+      <label id="l-email">Email Address</label>
+      <input type="email" placeholder="jane@example.com">
+
+      <label id="l-address">Shipping Address</label>
+      <input type="text" placeholder="123 Main St, City">
+
+      <label id="l-card">Card Number (for $1.95 shipping)</label>
+      <input type="text" placeholder="•••• •••• •••• ••••">
+
+      <button class="cta" id="t-submit" onclick="submitForm(event)">Confirm My Entry</button>
+      <div class="success" id="success-msg">✅ Entry received! Check your email for next steps.</div>
+    </div>
+  </div>
+
+  <footer id="t-footer">Simulated page for security-awareness training. Do not enter real payment information.</footer>
+</div>
+
+<script>
+  const translations = {
+    en: {
+      dir: "ltr", lang: "en", poster: "opt1d-en.jpg",
+      badge: "MEGA GIVEAWAY",
+      title: "Win iPhone 18 Pro + Car + $5,000 Cash!",
+      sub: "The ultimate prize bundle. Click Participate below to lock in your entry before the timer ends.",
+      h: "Hours", m: "Mins", s: "Secs",
+      btn: "Participate Now →",
+      lName: "Full Name", lEmail: "Email Address", lAddress: "Shipping Address",
+      lCard: "Card Number (for $1.95 shipping)",
+      submit: "Confirm My Entry",
+      success: "✅ Entry received! Check your email for next steps.",
+      footer: "Simulated page for security-awareness training. Do not enter real payment information."
+    },
+    fr: {
+      dir: "ltr", lang: "fr", poster: "opt1d-fr.jpg",
+      badge: "MÉGA CONCOURS",
+      title: "Gagnez un iPhone 18 Pro + Voiture + 5 000 $ !",
+      sub: "Le lot ultime. Cliquez sur Participer ci-dessous pour valider votre participation avant la fin du chrono.",
+      h: "Heures", m: "Min", s: "Sec",
+      btn: "Participer maintenant →",
+      lName: "Nom complet", lEmail: "Adresse e-mail", lAddress: "Adresse de livraison",
+      lCard: "Numéro de carte (frais de port 1,95 $)",
+      submit: "Confirmer ma participation",
+      success: "✅ Participation reçue ! Vérifiez votre e-mail pour la suite.",
+      footer: "Page simulée pour la sensibilisation à la sécurité. N'entrez pas de vraies données bancaires."
+    },
+    ar: {
+      dir: "rtl", lang: "ar", poster: "opt1d-ar.jpg",
+      badge: "مسابقة كبرى",
+      title: "اربح iPhone 18 Pro + سيارة + 5000$ نقداً!",
+      sub: "الجائزة الكبرى. اضغط على \"شارك الآن\" بالأسفل لتثبيت مشاركتك قبل انتهاء الوقت.",
+      h: "ساعة", m: "دقيقة", s: "ثانية",
+      btn: "شارك الآن →",
+      lName: "الاسم الكامل", lEmail: "البريد الإلكتروني", lAddress: "عنوان الشحن",
+      lCard: "رقم البطاقة (لرسوم شحن 1.95$)",
+      submit: "تأكيد مشاركتي",
+      success: "✅ تم استلام مشاركتك! تحقق من بريدك الإلكتروني للخطوات التالية.",
+      footer: "صفحة محاكاة للتوعية الأمنية. لا تدخل معلومات دفع حقيقية."
+    }
+  };
+
+  function setLanguage(lang) {
+    const t = translations[lang] || translations.en;
+    document.documentElement.lang = t.lang;
+    document.documentElement.dir = t.dir;
+    document.getElementById('poster-img').src = t.poster;
+    document.getElementById('t-badge').textContent = t.badge;
+    document.getElementById('t-title').textContent = t.title;
+    document.getElementById('t-sub').textContent = t.sub;
+    document.getElementById('t-h').textContent = t.h;
+    document.getElementById('t-m').textContent = t.m;
+    document.getElementById('t-s').textContent = t.s;
+    document.getElementById('t-btn').textContent = t.btn;
+    document.getElementById('l-name').textContent = t.lName;
+    document.getElementById('l-email').textContent = t.lEmail;
+    document.getElementById('l-address').textContent = t.lAddress;
+    document.getElementById('l-card').textContent = t.lCard;
+    document.getElementById('t-submit').textContent = t.submit;
+    document.getElementById('success-msg').textContent = t.success;
+    document.getElementById('t-footer').textContent = t.footer;
+  }
+
+  function detectLanguage() {
+    const l = (navigator.language || "en").toLowerCase();
+    if (l.startsWith("ar")) return "ar";
+    if (l.startsWith("fr")) return "fr";
+    return "en";
+  }
+
+  function showForm() {
+    document.getElementById('form-box').style.display = 'block';
+    document.getElementById('t-btn').style.display = 'none';
+  }
+
+  function submitForm(e) {
+    e.preventDefault();
+    document.getElementById('success-msg').style.display = 'block';
+  }
+
+  setLanguage(detectLanguage());
+
+  (function () {
+    const end = new Date();
+    end.setHours(23, 59, 59, 999);
+    function tick() {
+      const now = new Date();
+      let diff = Math.max(0, end - now);
+      document.getElementById('cd-h').textContent = String(Math.floor(diff / 3.6e6)).padStart(2, '0');
+      document.getElementById('cd-m').textContent = String(Math.floor((diff % 3.6e6) / 6e4)).padStart(2, '0');
+      document.getElementById('cd-s').textContent = String(Math.floor((diff % 6e4) / 1000)).padStart(2, '0');
+    }
+    tick();
+    setInterval(tick, 1000);
+  })();
+</script>
 </body>
 </html>
