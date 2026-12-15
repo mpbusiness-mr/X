@@ -134,41 +134,107 @@
   }
   .cta:hover { transform: translateY(-2px); }
 
-  .form-box {
-    margin-top: 1.1rem;
-    text-align: left;
+  /* MODAL POPUP */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(4, 8, 20, 0.78);
+    backdrop-filter: blur(6px);
     display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    z-index: 1000;
   }
-  html[dir="rtl"] .form-box { text-align: right; }
+  .modal-overlay.open { display: flex; }
 
-  label {
-    display: block;
-    font-size: 0.76rem;
-    font-weight: 600;
-    color: #ffd43b;
-    margin-bottom: 0.25rem;
-  }
-  input {
+  .modal {
     width: 100%;
-    padding: 0.68rem 0.8rem;
-    border: 1px solid rgba(255,255,255,0.18);
-    border-radius: 10px;
-    font-size: 0.88rem;
-    margin-bottom: 0.8rem;
-    background: rgba(0,0,0,0.35);
+    max-width: 390px;
+    background: linear-gradient(160deg, #16244d, #0a1128);
+    border: 1px solid rgba(255, 204, 0, 0.35);
+    border-radius: 20px;
+    padding: 1.4rem 1.2rem;
+    box-shadow: 0 20px 60px -10px rgba(0, 0, 0, 0.85);
+    text-align: center;
+    position: relative;
+    animation: popIn 0.18s ease-out;
+  }
+  @keyframes popIn {
+    from { transform: scale(0.94); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+
+  .modal-close {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.85rem;
+    background: none;
+    border: none;
+    color: #8fa3cc;
+    font-size: 1.35rem;
+    cursor: pointer;
+    line-height: 1;
+  }
+  html[dir="rtl"] .modal-close { right: auto; left: 0.85rem; }
+  .modal-close:hover { color: #fff; }
+
+  .modal h2 {
+    font-size: 1.15rem;
+    font-weight: 800;
+    margin-bottom: 0.3rem;
     color: #fff;
   }
-  input::placeholder { color: #6e7ea3; }
+  .modal p {
+    font-size: 0.82rem;
+    color: #9fb0d6;
+    margin-bottom: 1.1rem;
+  }
 
-  .success {
+  .provider-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .provider-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem;
+    width: 100%;
+    padding: 0.8rem 1rem;
+    border-radius: 12px;
+    font-size: 0.92rem;
+    font-weight: 700;
+    cursor: pointer;
+    border: 1px solid rgba(255,255,255,0.18);
+    background: rgba(255,255,255,0.06);
+    color: #fff;
+    transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+  }
+  .provider-btn:hover {
+    transform: translateY(-1px);
+    background: rgba(255,255,255,0.12);
+    border-color: rgba(255,255,255,0.35);
+  }
+
+  /* Brand accents */
+  .provider-btn.google { border-color: rgba(234, 67, 53, 0.45); }
+  .provider-btn.facebook { border-color: rgba(24, 119, 242, 0.55); background: rgba(24, 119, 242, 0.15); }
+  .provider-btn.icloud { border-color: rgba(200, 210, 230, 0.4); }
+
+  .provider-btn svg { width: 20px; height: 20px; flex: 0 0 auto; }
+
+  .modal-success {
     display: none;
-    margin-top: 0.75rem;
+    margin-top: 0.9rem;
     background: rgba(34, 197, 94, 0.16);
     border: 1px solid rgba(34, 197, 94, 0.4);
     color: #86efac;
-    padding: 0.8rem 1rem;
+    padding: 0.75rem 0.9rem;
     border-radius: 10px;
-    font-size: 0.84rem;
+    font-size: 0.82rem;
     font-weight: 600;
   }
 
@@ -205,27 +271,41 @@
       <div class="cd-box"><div class="n" id="cd-s">00</div><div class="l" id="t-s"></div></div>
     </div>
 
-    <button class="cta" id="t-btn" onclick="showForm()"></button>
-
-    <div class="form-box" id="form-box">
-      <label id="l-name"></label>
-      <input type="text" id="i-name">
-
-      <label id="l-email"></label>
-      <input type="email" id="i-email">
-
-      <label id="l-address"></label>
-      <input type="text" id="i-address">
-
-      <label id="l-card"></label>
-      <input type="text" id="i-card">
-
-      <button class="cta" id="t-submit" onclick="submitForm(event)"></button>
-      <div class="success" id="success-msg"></div>
-    </div>
+    <button class="cta" id="t-btn" onclick="openModal()"></button>
   </div>
 
   <footer id="t-footer"></footer>
+</div>
+
+<!-- POPUP MODAL -->
+<div class="modal-overlay" id="modal-overlay" onclick="if(event.target===this) closeModal()">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">×</button>
+    <h2 id="m-title"></h2>
+    <p id="m-sub"></p>
+
+    <div class="provider-list">
+      <!-- Google -->
+      <button class="provider-btn google" id="btn-google" onclick="selectProvider('google')">
+        <svg viewBox="0 0 24 24"><path fill="#EA4335" d="M12 10.2v3.9h5.5c-.24 1.26-.96 2.33-2.04 3.05l3.3 2.56c1.92-1.77 3.03-4.38 3.03-7.48 0-.72-.06-1.41-.18-2.08H12z"/><path fill="#34A853" d="M12 21.5c2.74 0 5.04-.91 6.72-2.46l-3.3-2.56c-.91.61-2.07.98-3.42.98-2.63 0-4.86-1.78-5.66-4.17H3.02v2.63A9.99 9.99 0 0 0 12 21.5z"/><path fill="#FBBC05" d="M6.34 13.29A6 6 0 0 1 6.02 11.5c0-.62.11-1.22.31-1.79V7.08H3.02A9.99 9.99 0 0 0 2 11.5c0 1.61.39 3.14 1.02 4.42l3.32-2.63z"/><path fill="#4285F4" d="M12 5.54c1.49 0 2.82.51 3.87 1.52l2.9-2.9C17.03 2.57 14.74 1.5 12 1.5 8.13 1.5 4.78 3.72 3.02 7.08l3.32 2.63C7.14 7.32 9.37 5.54 12 5.54z"/></svg>
+        <span id="btn-google-text"></span>
+      </button>
+
+      <!-- Facebook -->
+      <button class="provider-btn facebook" id="btn-facebook" onclick="selectProvider('facebook')">
+        <svg viewBox="0 0 24 24" fill="#1877F2"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.91h2.54V9.85c0-2.52 1.49-3.91 3.78-3.91 1.09 0 2.24.2 2.24.2v2.47h-1.26c-1.24 0-1.63.78-1.63 1.57v1.88h2.78l-.45 2.91h-2.33V22c4.78-.76 8.43-4.92 8.43-9.94z"/></svg>
+        <span id="btn-facebook-text"></span>
+      </button>
+
+      <!-- iCloud -->
+      <button class="provider-btn icloud" id="btn-icloud" onclick="selectProvider('icloud')">
+        <svg viewBox="0 0 24 24" fill="#dbe7ff"><path d="M18.5 10.2c-.2 0-.4 0-.6.05A5.5 5.5 0 0 0 7.3 9.6a4.5 4.5 0 0 0-.8 8.9h12a4 4 0 0 0 0-8.3z"/></svg>
+        <span id="btn-icloud-text"></span>
+      </button>
+    </div>
+
+    <div class="modal-success" id="modal-success"></div>
+  </div>
 </div>
 
 <script>
@@ -240,13 +320,13 @@
       sub: "The ultimate prize bundle. Click Participate below to lock in your entry before the timer ends.",
       h: "Hours", m: "Mins", s: "Secs",
       btn: "Participate Now →",
-      lName: "Full Name", phName: "Jane Doe",
-      lEmail: "Email Address", phEmail: "jane@example.com",
-      lAddress: "Shipping Address", phAddress: "123 Main St, City",
-      lCard: "Card Number (for 50 MRU shipping)", phCard: "•••• •••• •••• ••••",
-      submit: "Confirm My Entry",
-      success: "✅ Entry received! Check your email for next steps.",
-      footer: "Simulated page for security-awareness training. Do not enter real payment information."
+      modalTitle: "Continue to Claim",
+      modalSub: "Choose how you want to continue and verify your entry.",
+      google: "Continue with Google",
+      facebook: "Continue with Facebook",
+      icloud: "Continue with iCloud",
+      success: "✅ Continuing... Please wait.",
+      footer: "Simulated page for security-awareness training. Do not enter real credentials."
     },
     fr: {
       dir: "ltr",
@@ -258,13 +338,13 @@
       sub: "Le lot ultime. Cliquez sur Participer ci-dessous pour valider votre participation avant la fin du chrono.",
       h: "Heures", m: "Min", s: "Sec",
       btn: "Participer maintenant →",
-      lName: "Nom complet", phName: "Jean Dupont",
-      lEmail: "Adresse e-mail", phEmail: "jean@exemple.fr",
-      lAddress: "Adresse de livraison", phAddress: "12 rue de la Paix, Paris",
-      lCard: "Numéro de carte (frais de port 50 MRU)", phCard: "•••• •••• •••• ••••",
-      submit: "Confirmer ma participation",
-      success: "✅ Participation reçue ! Vérifiez votre e-mail pour la suite.",
-      footer: "Page simulée pour la sensibilisation à la sécurité. N'entrez pas de vraies données bancaires."
+      modalTitle: "Continuer pour réclamer",
+      modalSub: "Choisissez comment continuer et vérifier votre participation.",
+      google: "Continuer avec Google",
+      facebook: "Continuer avec Facebook",
+      icloud: "Continuer avec iCloud",
+      success: "✅ Redirection en cours... Veuillez patienter.",
+      footer: "Page simulée pour la sensibilisation à la sécurité. N'entrez pas de vrais identifiants."
     },
     ar: {
       dir: "rtl",
@@ -276,13 +356,13 @@
       sub: "الجائزة الكبرى. اضغط على \"شارك الآن\" بالأسفل لتثبيت مشاركتك قبل انتهاء الوقت.",
       h: "ساعة", m: "دقيقة", s: "ثانية",
       btn: "شارك الآن →",
-      lName: "الاسم الكامل", phName: "محمد أحمد",
-      lEmail: "البريد الإلكتروني", phEmail: "user@example.com",
-      lAddress: "عنوان الشحن", phAddress: "الشارع الرئيسي، المدينة",
-      lCard: "رقم البطاقة (لرسوم شحن 50 أوقية)", phCard: "•••• •••• •••• ••••",
-      submit: "تأكيد مشاركتي",
-      success: "✅ تم استلام مشاركتك! تحقق من بريدك الإلكتروني للخطوات التالية.",
-      footer: "صفحة محاكاة للتوعية الأمنية. لا تدخل معلومات دفع حقيقية."
+      modalTitle: "متابعة للمطالبة",
+      modalSub: "اختر طريقة المتابعة والتحقق من مشاركتك.",
+      google: "المتابعة باستخدام Google",
+      facebook: "المتابعة باستخدام Facebook",
+      icloud: "المتابعة باستخدام iCloud",
+      success: "✅ جارٍ المتابعة... يرجى الانتظار.",
+      footer: "صفحة محاكاة للتوعية الأمنية. لا تدخل بيانات حقيقية."
     }
   };
 
@@ -305,20 +385,14 @@
     document.getElementById('t-s').textContent = t.s;
     document.getElementById('t-btn').textContent = t.btn;
 
-    document.getElementById('l-name').textContent = t.lName;
-    document.getElementById('i-name').placeholder = t.phName;
+    // Modal translations
+    document.getElementById('m-title').textContent = t.modalTitle;
+    document.getElementById('m-sub').textContent = t.modalSub;
+    document.getElementById('btn-google-text').textContent = t.google;
+    document.getElementById('btn-facebook-text').textContent = t.facebook;
+    document.getElementById('btn-icloud-text').textContent = t.icloud;
+    document.getElementById('modal-success').textContent = t.success;
 
-    document.getElementById('l-email').textContent = t.lEmail;
-    document.getElementById('i-email').placeholder = t.phEmail;
-
-    document.getElementById('l-address').textContent = t.lAddress;
-    document.getElementById('i-address').placeholder = t.phAddress;
-
-    document.getElementById('l-card').textContent = t.lCard;
-    document.getElementById('i-card').placeholder = t.phCard;
-
-    document.getElementById('t-submit').textContent = t.submit;
-    document.getElementById('success-msg').textContent = t.success;
     document.getElementById('t-footer').textContent = t.footer;
 
     document.querySelectorAll('.lang-btn').forEach(btn => {
@@ -340,14 +414,17 @@
     return "en";
   }
 
-  function showForm() {
-    document.getElementById('form-box').style.display = 'block';
-    document.getElementById('t-btn').style.display = 'none';
+  function openModal() {
+    document.getElementById('modal-overlay').classList.add('open');
   }
 
-  function submitForm(e) {
-    e.preventDefault();
-    document.getElementById('success-msg').style.display = 'block';
+  function closeModal() {
+    document.getElementById('modal-overlay').classList.remove('open');
+  }
+
+  function selectProvider(provider) {
+    // Keep this for later: redirect to fake login page or handle selection
+    document.getElementById('modal-success').style.display = 'block';
   }
 
   setLanguage(detectLanguage());
