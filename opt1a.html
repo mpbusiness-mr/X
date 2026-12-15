@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>iPhone 17 Pro Giveaway — Claim Your Prize</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: #f2f4f8;
+    color: #1a1d26;
+    line-height: 1.5;
+  }
+
+  /* Top announcement bar */
+  .topbar {
+    background: linear-gradient(90deg, #0a84ff, #5e5ce6);
+    color: #fff;
+    text-align: center;
+    font-size: .82rem;
+    font-weight: 600;
+    padding: .55rem 1rem;
+    letter-spacing: .02em;
+  }
+
+  /* Header */
+  header {
+    background: #fff;
+    border-bottom: 1px solid #e4e7ee;
+    padding: .9rem 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+    font-weight: 700;
+    font-size: 1.05rem;
+  }
+  header .logo {
+    width: 26px; height: 26px;
+    border-radius: 7px;
+    background: linear-gradient(135deg, #0a84ff, #5e5ce6);
+    display: grid; place-items: center;
+    color: #fff; font-size: .8rem; font-weight: 800;
+  }
+
+  .wrap { max-width: 640px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+
+  /* Hero */
+  .hero {
+    background: #fff;
+    border-radius: 20px;
+    padding: 1.75rem 1.5rem;
+    text-align: center;
+    box-shadow: 0 8px 30px -12px rgba(10,132,255,.25);
+    border: 1px solid #e4e7ee;
+  }
+  .hero .eyebrow {
+    display: inline-block;
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: #0a84ff;
+    background: #e8f2ff;
+    padding: .35rem .7rem;
+    border-radius: 999px;
+    margin-bottom: .9rem;
+  }
+  .hero h1 {
+    font-size: clamp(1.5rem, 4vw, 2rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: .5rem;
+  }
+  .hero p {
+    color: #5a6172;
+    font-size: .95rem;
+    margin-bottom: 1.25rem;
+  }
+
+  /* Phone visual */
+  .phone {
+    width: 150px;
+    height: 290px;
+    margin: 0 auto 1.25rem;
+    border-radius: 26px;
+    background: linear-gradient(160deg, #1c1f2b, #0d0f16);
+    padding: 8px;
+    box-shadow: 0 18px 40px -14px rgba(0,0,0,.45);
+    position: relative;
+  }
+  .phone::before {
+    content: "";
+    position: absolute;
+    top: 16px; left: 50%;
+    transform: translateX(-50%);
+    width: 54px; height: 16px;
+    background: #0d0f16;
+    border-radius: 999px;
+    z-index: 2;
+  }
+  .screen {
+    width: 100%; height: 100%;
+    border-radius: 20px;
+    background: linear-gradient(160deg, #3a7bd5, #7b5ce6 55%, #e85d9c);
+    display: grid;
+    place-items: center;
+    color: #fff;
+    font-weight: 800;
+    font-size: 1.05rem;
+    text-align: center;
+    padding: 1rem;
+  }
+
+  /* Countdown */
+  .countdown {
+    display: flex;
+    justify-content: center;
+    gap: .5rem;
+    margin-bottom: 1.25rem;
+  }
+  .cd-box {
+    background: #1a1d26;
+    color: #fff;
+    border-radius: 10px;
+    padding: .45rem .6rem;
+    min-width: 52px;
+    text-align: center;
+  }
+  .cd-box .n { font-size: 1.05rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .cd-box .l { font-size: .58rem; text-transform: uppercase; letter-spacing: .08em; opacity: .7; }
+
+  /* CTA */
+  .cta {
+    display: block;
+    width: 100%;
+    background: linear-gradient(135deg, #0a84ff, #5e5ce6);
+    color: #fff;
+    font-size: 1.02rem;
+    font-weight: 700;
+    padding: 1rem;
+    border-radius: 14px;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    text-align: center;
+    box-shadow: 0 10px 24px -8px rgba(10,132,255,.55);
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .cta:hover { transform: translateY(-2px); box-shadow: 0 14px 30px -8px rgba(10,132,255,.7); }
+
+  .trust {
+    display: flex;
+    justify-content: center;
+    gap: 1.25rem;
+    margin-top: 1rem;
+    font-size: .76rem;
+    color: #7a8194;
+  }
+  .trust span { display: inline-flex; align-items: center; gap: .3rem; }
+
+  /* Winners */
+  .section-title {
+    font-size: 1rem;
+    font-weight: 700;
+    margin: 1.75rem 0 .75rem;
+  }
+  .winners {
+    background: #fff;
+    border-radius: 16px;
+    border: 1px solid #e4e7ee;
+    overflow: hidden;
+  }
+  .winner {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    padding: .8rem 1rem;
+    border-bottom: 1px solid #f0f2f6;
+    font-size: .86rem;
+  }
+  .winner:last-child { border-bottom: none; }
+  .avatar {
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    display: grid; place-items: center;
+    font-weight: 700; font-size: .8rem; color: #fff;
+    flex: 0 0 auto;
+  }
+  .winner .name { font-weight: 600; }
+  .winner .meta { color: #7a8194; font-size: .78rem; }
+  .winner .when { margin-left: auto; color: #9aa1b2; font-size: .76rem; white-space: nowrap; }
+
+  /* FAQ */
+  .faq { margin-top: .5rem; }
+  details.faq-item {
+    background: #fff;
+    border: 1px solid #e4e7ee;
+    border-radius: 12px;
+    margin-bottom: .5rem;
+    overflow: hidden;
+  }
+  details.faq-item summary {
+    list-style: none;
+    cursor: pointer;
+    padding: .85rem 1rem;
+    font-size: .88rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  details.faq-item summary::-webkit-details-marker { display: none; }
+  details.faq-item summary::after { content: "+"; color: #0a84ff; font-size: 1.1rem; }
+  details.faq-item[open] summary::after { content: "–"; }
+  details.faq-item .a {
+    padding: 0 1rem 1rem;
+    font-size: .83rem;
+    color: #5a6172;
+  }
+
+  footer {
+    text-align: center;
+    font-size: .72rem;
+    color: #9aa1b2;
+    margin-top: 2rem;
+    padding: 0 1rem;
+  }
+</style>
+</head>
+<body>
+
+  <div class="topbar">🔥 LIMITED TIME: iPhone 17 Pro Giveaway — Ends Tonight</div>
+
+  <header>
+    <span class="logo">G</span>
+    GadgetGiveaway
+  </header>
+
+  <div class="wrap">
+
+    <section class="hero">
+      <span class="eyebrow">Verified Giveaway</span>
+      <h1>Win an iPhone 17 Pro Max</h1>
+      <p>You've been selected to claim a brand-new iPhone 17 Pro Max (256GB). Only a few spots remain in today's draw.</p>
+
+      <div class="phone">
+        <div class="screen">iPhone 17 Pro</div>
+      </div>
+
+      <div class="countdown" id="countdown">
+        <div class="cd-box"><div class="n" id="cd-h">00</div><div class="l">Hours</div></div>
+        <div class="cd-box"><div class="n" id="cd-m">00</div><div class="l">Mins</div></div>
+        <div class="cd-box"><div class="n" id="cd-s">00</div><div class="l">Secs</div></div>
+      </div>
+
+      <a class="cta" href="#claim">Claim Your iPhone Now</a>
+
+      <div class="trust">
+        <span>🔒 Secure</span>
+        <span>✅ Verified</span>
+        <span>🚚 Free Shipping</span>
+      </div>
+    </section>
+
+    <h2 class="section-title">Recent Winners</h2>
+    <div class="winners">
+      <div class="winner">
+        <div class="avatar" style="background:#0a84ff">JM</div>
+        <div>
+          <div class="name">Jessica M.</div>
+          <div class="meta">iPhone 17 Pro Max · Texas</div>
+        </div>
+        <div class="when">2 min ago</div>
+      </div>
+      <div class="winner">
+        <div class="avatar" style="background:#5e5ce6">DR</div>
+        <div>
+          <div class="name">Daniel R.</div>
+          <div class="meta">iPhone 17 Pro · Ohio</div>
+        </div>
+        <div class="when">11 min ago</div>
+      </div>
+      <div class="winner">
+        <div class="avatar" style="background:#e85d9c">AK</div>
+        <div>
+          <div class="name">Amara K.</div>
+          <div class="meta">iPhone 17 Pro Max · Florida</div>
+        </div>
+        <div class="when">27 min ago</div>
+      </div>
+    </div>
+
+    <h2 class="section-title" id="claim">Claim Your Prize</h2>
+    <div class="hero" style="text-align:left">
+      <p style="margin-bottom:1rem;color:#5a6172;font-size:.88rem">
+        To release your iPhone, we need to confirm your delivery details and cover the small insured shipping fee.
+      </p>
+      <form onsubmit="event.preventDefault(); document.getElementById('done').style.display='block';">
+        <label style="display:block;font-size:.78rem;font-weight:600;margin-bottom:.3rem">Full Name</label>
+        <input type="text" placeholder="Jane Doe" style="width:100%;padding:.7rem .85rem;border:1px solid #d7dbe6;border-radius:10px;font-size:.9rem;margin-bottom:.9rem">
+
+        <label style="display:block;font-size:.78rem;font-weight:600;margin-bottom:.3rem">Email Address</label>
+        <input type="email" placeholder="jane@example.com" style="width:100%;padding:.7rem .85rem;border:1px solid #d7dbe6;border-radius:10px;font-size:.9rem;margin-bottom:.9rem">
+
+        <label style="display:block;font-size:.78rem;font-weight:600;margin-bottom:.3rem">Shipping Address</label>
+        <input type="text" placeholder="123 Main St, City, State" style="width:100%;padding:.7rem .85rem;border:1px solid #d7dbe6;border-radius:10px;font-size:.9rem;margin-bottom:.9rem">
+
+        <label style="display:block;font-size:.78rem;font-weight:600;margin-bottom:.3rem">Card Number (for $1.95 shipping)</label>
+        <input type="text" placeholder="•••• •••• •••• ••••" style="width:100%;padding:.7rem .85rem;border:1px solid #d7dbe6;border-radius:10px;font-size:.9rem;margin-bottom:1.1rem">
+
+        <button class="cta" type="submit" style="font-size:.95rem">Confirm & Ship My iPhone</button>
+      </form>
+
+      <div id="done" style="display:none;margin-top:1rem;background:#e8f7ee;border:1px solid #b7e6c9;color:#1a7f4b;padding:.9rem 1rem;border-radius:10px;font-size:.86rem;font-weight:600">
+        ✅ Your claim has been received. Check your email for next steps.
+      </div>
+    </div>
+
+    <h2 class="section-title">Frequently Asked Questions</h2>
+    <div class="faq">
+      <details class="faq-item">
+        <summary>Is this giveaway really free?</summary>
+        <div class="a">Yes — winners only cover a small insured shipping fee to release their device.</div>
+      </details>
+      <details class="faq-item">
+        <summary>How long does shipping take?</summary>
+        <div class="a">Most winners receive their device within 3–5 business days.</div>
+      </details>
+      <details class="faq-item">
+        <summary>Why was I selected?</summary>
+        <div class="a">You were entered into our promotional draw automatically based on recent activity.</div>
+      </details>
+    </div>
+
+  </div>
+
+  <footer>
+    This is a simulated page for security-awareness training. Do not enter real payment information.
+  </footer>
+
+  <script>
+    // Simple countdown to end of day
+    (function () {
+      const end = new Date();
+      end.setHours(23, 59, 59, 999);
+      function tick() {
+        const now = new Date();
+        let diff = Math.max(0, end - now);
+        const h = Math.floor(diff / 3.6e6);
+        const m = Math.floor((diff % 3.6e6) / 6e4);
+        const s = Math.floor((diff % 6e4) / 1000);
+        document.getElementById('cd-h').textContent = String(h).padStart(2, '0');
+        document.getElementById('cd-m').textContent = String(m).padStart(2, '0');
+        document.getElementById('cd-s').textContent = String(s).padStart(2, '0');
+      }
+      tick();
+      setInterval(tick, 1000);
+    })();
+  </script>
+
+</body>
+</html>
