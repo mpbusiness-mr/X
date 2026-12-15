@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>01 — Giveaway / Prize Draw</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+    background: radial-gradient(circle at 20% 0%, #1b2233 0%, #0b0e16 55%);
+    color: #eef1f7;
+    min-height: 100vh;
+    padding: 3rem 1.25rem 5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .wrap { width: 100%; max-width: 780px; }
+
+  .back {
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    color: #7d86a0;
+    text-decoration: none;
+    font-size: .85rem;
+    margin-bottom: 2rem;
+    transition: color .15s ease;
+  }
+  .back:hover { color: #8fb4ff; }
+
+  .title-row { display: flex; align-items: center; gap: 1rem; margin-bottom: .5rem; }
+  .badge {
+    flex: 0 0 auto;
+    width: 44px; height: 44px;
+    display: grid; place-items: center;
+    border-radius: 12px;
+    font-size: .95rem; font-weight: 700;
+    color: #0b0e16;
+    background: linear-gradient(135deg, #8fb4ff, #c39bff);
+    box-shadow: 0 4px 14px -4px rgba(143,180,255,.6);
+  }
+  h1 {
+    font-size: clamp(1.35rem, 3vw, 1.8rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    background: linear-gradient(90deg, #7aa7ff, #c39bff 60%, #6fe3c1);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .sub {
+    color: #7d86a0;
+    font-size: .88rem;
+    line-height: 1.5;
+    margin-bottom: 2.25rem;
+  }
+
+  .dropdowns { display: flex; flex-direction: column; gap: .75rem; }
+
+  details.example-group {
+    border-radius: 14px;
+    background: linear-gradient(145deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+    border: 1px solid rgba(255,255,255,.08);
+    backdrop-filter: blur(8px);
+    overflow: hidden;
+    transition: border-color .2s ease;
+  }
+  details.example-group[open] { border-color: rgba(122,167,255,.45); }
+
+  summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 1rem 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: .8rem;
+    font-size: .92rem;
+    font-weight: 600;
+    user-select: none;
+  }
+  summary::-webkit-details-marker { display: none; }
+
+  .chev {
+    margin-left: auto;
+    width: 18px; height: 18px;
+    color: #7d86a0;
+    transition: transform .2s ease;
+  }
+  details[open] .chev { transform: rotate(90deg); color: #8fb4ff; }
+
+  .dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #8fb4ff, #c39bff);
+    flex: 0 0 auto;
+  }
+
+  .content {
+    padding: 0 1.2rem 1.1rem 2.6rem;
+    font-size: .85rem;
+    color: #9aa3b8;
+    line-height: 1.55;
+  }
+
+  .placeholder {
+    font-style: italic;
+    opacity: .65;
+    padding: .2rem 0;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <a class="back" href="main.html">← Back to catalog</a>
+
+  <div class="title-row">
+    <span class="badge">01</span>
+    <h1>Giveaway / Prize Draw</h1>
+  </div>
+  <p class="sub">"You've been selected to win" — claim requires a survey or "shipping fee," harvesting credentials or card data.</p>
+
+  <div class="dropdowns">
+
+    <details class="example-group">
+      <summary>
+        <span class="dot"></span>
+        Example 1 — iPhone giveaway
+        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 6l6 6-6 6"/></svg>
+      </summary>
+      <div class="content">
+        <p class="placeholder">Example page coming later.</p>
+      </div>
+    </details>
+
+    <details class="example-group">
+      <summary>
+        <span class="dot"></span>
+        Example 2 — Gift card "shipping fee"
+        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 6l6 6-6 6"/></svg>
+      </summary>
+      <div class="content">
+        <p class="placeholder">Example page coming later.</p>
+      </div>
+    </details>
+
+    <details class="example-group">
+      <summary>
+        <span class="dot"></span>
+        Example 3 — Survey-to-claim
+        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 6l6 6-6 6"/></svg>
+      </summary>
+      <div class="content">
+        <p class="placeholder">Example page coming later.</p>
+      </div>
+    </details>
+
+  </div>
+
+</div>
+</body>
+</html>
