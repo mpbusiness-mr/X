@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shared File Options</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Arabic", Arial, sans-serif;
+    background: radial-gradient(circle at 50% 0%, #0d214f 0%, #040814 70%);
+    color: #fff;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 2rem 1rem 4rem;
+  }
+
+  .wrap { width: 100%; max-width: 520px; }
+
+  .lang-bar {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.4rem;
+    margin-bottom: 1.2rem;
+  }
+  .lang-btn {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.18);
+    color: #cbd6f0;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 0.32rem 0.7rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .lang-btn:hover { border-color: #ffd43b; color: #ffd43b; }
+  .lang-btn.active {
+    background: linear-gradient(135deg, #ffe066, #f59f00);
+    color: #121824;
+    border-color: transparent;
+  }
+
+  h1 {
+    text-align: center;
+    font-size: clamp(1.35rem, 4vw, 1.75rem);
+    font-weight: 800;
+    background: linear-gradient(90deg, #ffffff 0%, #ffd43b 60%, #ffa94d 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    margin-bottom: 0.4rem;
+  }
+  .sub {
+    text-align: center;
+    color: #b5c2e0;
+    font-size: 0.88rem;
+    margin-bottom: 1.8rem;
+  }
+
+  .cards { display: flex; flex-direction: column; gap: 1rem; }
+
+  .mode-card {
+    display: block;
+    text-decoration: none;
+    color: #fff;
+    background: linear-gradient(160deg, rgba(19, 34, 74, 0.92), rgba(8, 14, 34, 0.95));
+    border: 1px solid rgba(255, 204, 0, 0.3);
+    border-radius: 20px;
+    padding: 1.25rem;
+    box-shadow: 0 12px 35px -8px rgba(0, 0, 0, 0.7);
+    transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    position: relative;
+    overflow: hidden;
+  }
+  .mode-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(255, 212, 59, 0.75);
+    box-shadow: 0 18px 45px -10px rgba(245, 159, 0, 0.4);
+  }
+
+  .mode-top {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .mode-icon {
+    width: 58px;
+    height: 58px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #ffe066, #f59f00);
+    display: grid;
+    place-items: center;
+    flex: 0 0 auto;
+    box-shadow: 0 8px 20px -6px rgba(245, 159, 0, 0.7);
+  }
+  .mode-icon svg { width: 28px; height: 28px; }
+
+  .mode-title {
+    font-size: 1.05rem;
+    font-weight: 800;
+    margin-bottom: 0.2rem;
+  }
+  .mode-desc {
+    font-size: 0.82rem;
+    color: #9fb0d6;
+    line-height: 1.4;
+  }
+
+  .mode-arrow {
+    margin-left: auto;
+    color: #ffd43b;
+    font-size: 1.2rem;
+    font-weight: 800;
+  }
+  html[dir="rtl"] .mode-arrow {
+    margin-left: 0;
+    margin-right: auto;
+    transform: scaleX(-1);
+  }
+
+  footer {
+    margin-top: 2rem;
+    font-size: 0.7rem;
+    color: #6e7ea3;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <div class="lang-bar">
+    <button class="lang-btn" data-lang="en" onclick="setLanguage('en')">EN</button>
+    <button class="lang-btn" data-lang="fr" onclick="setLanguage('fr')">FR</button>
+    <button class="lang-btn" data-lang="ar" onclick="setLanguage('ar')">AR</button>
+  </div>
+
+  <h1 id="t-title"></h1>
+  <p class="sub" id="t-sub"></p>
+
+  <div class="cards">
+
+    <!-- VIDEO MODE -> opt2a.html -->
+    <a class="mode-card" href="opt2a.html">
+      <div class="mode-top">
+        <div class="mode-icon">
+          <svg viewBox="0 0 24 24" fill="#121824">
+            <path d="M8 5v14l11-7z"/>
+          </svg>
+        </div>
+        <div>
+          <div class="mode-title" id="v-title"></div>
+          <div class="mode-desc" id="v-desc"></div>
+        </div>
+        <span class="mode-arrow">→</span>
+      </div>
+    </a>
+
+    <!-- PDF MODE -> opt2b.html -->
+    <a class="mode-card" href="opt2b.html">
+      <div class="mode-top">
+        <div class="mode-icon">
+          <svg viewBox="0 0 24 24" fill="#121824">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm0 2.5L18.5 9H14V4.5zM8 13h8v2H8v-2zm0 4h8v2H8v-2zm0-8h4v2H8V9z"/>
+          </svg>
+        </div>
+        <div>
+          <div class="mode-title" id="p-title"></div>
+          <div class="mode-desc" id="p-desc"></div>
+        </div>
+        <span class="mode-arrow">→</span>
+      </div>
+    </a>
+
+  </div>
+
+  <footer id="t-footer"></footer>
+</div>
+
+<script>
+  const translations = {
+    en: {
+      dir: "ltr", lang: "en",
+      titleTag: "Shared File",
+      title: "You Have a Shared File",
+      sub: "Choose how you want to open it.",
+      vTitle: "Video",
+      vDesc: "Play the shared video message.",
+      pTitle: "PDF Document",
+      pDesc: "Open the shared PDF attachment.",
+      footer: "Simulated page for security-awareness training."
+    },
+    fr: {
+      dir: "ltr", lang: "fr",
+      titleTag: "Fichier partagé",
+      title: "Un fichier a été partagé",
+      sub: "Choisissez comment l'ouvrir.",
+      vTitle: "Vidéo",
+      vDesc: "Lire le message vidéo partagé.",
+      pTitle: "Document PDF",
+      pDesc: "Ouvrir la pièce jointe PDF partagée.",
+      footer: "Page simulée pour la sensibilisation à la sécurité."
+    },
+    ar: {
+      dir: "rtl", lang: "ar",
+      titleTag: "ملف مشترك",
+      title: "تمت مشاركة ملف معك",
+      sub: "اختر طريقة الفتح.",
+      vTitle: "فيديو",
+      vDesc: "تشغيل رسالة الفيديو المشتركة.",
+      pTitle: "مستند PDF",
+      pDesc: "فتح مرفق PDF المشترك.",
+      footer: "صفحة محاكاة للتوعية الأمنية."
+    }
+  };
+
+  function setLanguage(lang) {
+    const t = translations[lang] || translations.en;
+    document.documentElement.lang = t.lang;
+    document.documentElement.dir = t.dir;
+    document.title = t.titleTag;
+
+    document.getElementById('t-title').textContent = t.title;
+    document.getElementById('t-sub').textContent = t.sub;
+    document.getElementById('v-title').textContent = t.vTitle;
+    document.getElementById('v-desc').textContent = t.vDesc;
+    document.getElementById('p-title').textContent = t.pTitle;
+    document.getElementById('p-desc').textContent = t.pDesc;
+    document.getElementById('t-footer').textContent = t.footer;
+
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.lang === t.lang);
+    });
+
+    try { localStorage.setItem('preferredLang', t.lang); } catch (e) {}
+  }
+
+  function detectLanguage() {
+    try {
+      const saved = localStorage.getItem('preferredLang');
+      if (saved && translations[saved]) return saved;
+    } catch (e) {}
+
+    const l = (navigator.language || navigator.userLanguage || "en").toLowerCase();
+    if (l.startsWith("ar")) return "ar";
+    if (l.startsWith("fr")) return "fr";
+    return "en";
+  }
+
+  setLanguage(detectLanguage());
+</script>
+</body>
+</html>
