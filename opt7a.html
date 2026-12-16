@@ -260,9 +260,14 @@
     <div class="form-box">
       <label id="l-job"></label>
       <select id="i-job">
+        <option value="customer_service" id="opt-customer-service"></option>
+        <option value="data_entry" id="opt-data-entry"></option>
+        <option value="chat_support" id="opt-chat-support"></option>
+        <option value="virtual_assistant" id="opt-virtual-assistant"></option>
+        <option value="content_moderator" id="opt-content-moderator"></option>
+        <option value="social_media" id="opt-social-media"></option>
         <option value="warehouse" id="opt-warehouse"></option>
         <option value="admin" id="opt-admin"></option>
-        <option value="support" id="opt-support"></option>
         <option value="delivery" id="opt-delivery"></option>
         <option value="sales" id="opt-sales"></option>
       </select>
@@ -331,9 +336,14 @@
       title: "Apply for a New Position",
       sub: "Choose an available role and fill in your details to start your application.",
       lJob: "Available Position",
+      optCustomerService: "Online Customer Service",
+      optDataEntry: "Data Entry Specialist",
+      optChatSupport: "Online Chat Support",
+      optVirtualAssistant: "Virtual Assistant",
+      optContentModerator: "Content Moderator",
+      optSocialMedia: "Social Media Assistant",
       optWarehouse: "Warehouse Assistant",
       optAdmin: "Administrative Assistant",
-      optSupport: "Customer Support",
       optDelivery: "Delivery Driver",
       optSales: "Sales Representative",
       lName: "Full Name", phName: "Jane Doe",
@@ -346,7 +356,7 @@
       google: "Continue with Google",
       facebook: "Continue with Facebook",
       icloud: "Continue with iCloud",
-      footer: "Simulated page for security-awareness training. Do not enter real credentials."
+      footer: " All rights reserved @ MEGA 2027"
     },
     fr: {
       dir: "ltr", lang: "fr", poster: "opt7a-fr.jpg",
@@ -355,9 +365,14 @@
       title: "Postuler pour un nouveau poste",
       sub: "Choisissez un poste disponible et remplissez vos informations pour commencer votre candidature.",
       lJob: "Poste disponible",
+      optCustomerService: "Service client en ligne",
+      optDataEntry: "Spécialiste de la saisie de données",
+      optChatSupport: "Support par chat en ligne",
+      optVirtualAssistant: "Assistant virtuel",
+      optContentModerator: "Modérateur de contenu",
+      optSocialMedia: "Assistant réseaux sociaux",
       optWarehouse: "Assistant d'entrepôt",
       optAdmin: "Assistant administratif",
-      optSupport: "Support client",
       optDelivery: "Chauffeur-livreur",
       optSales: "Représentant commercial",
       lName: "Nom complet", phName: "Jean Dupont",
@@ -370,7 +385,7 @@
       google: "Continuer avec Google",
       facebook: "Continuer avec Facebook",
       icloud: "Continuer avec iCloud",
-      footer: "Page simulée pour la sensibilisation à la sécurité. N'entrez pas de vrais identifiants."
+      footer: "  All rights reserved @ MEGA 2027"
     },
     ar: {
       dir: "rtl", lang: "ar", poster: "opt7a-ar.jpg",
@@ -379,9 +394,14 @@
       title: "تقدم لوظيفة جديدة",
       sub: "اختر وظيفة متاحة واملأ بياناتك لبدء طلبك.",
       lJob: "الوظيفة المتاحة",
+      optCustomerService: "خدمة العملاء عبر الإنترنت",
+      optDataEntry: "أخصائي إدخال بيانات",
+      optChatSupport: "دعم الدردشة عبر الإنترنت",
+      optVirtualAssistant: "مساعد افتراضي",
+      optContentModerator: "مشرف محتوى",
+      optSocialMedia: "مساعد وسائل التواصل الاجتماعي",
       optWarehouse: "مساعد مستودع",
       optAdmin: "مساعد إداري",
-      optSupport: "دعم العملاء",
       optDelivery: "سائق توصيل",
       optSales: "مندوب مبيعات",
       lName: "الاسم الكامل", phName: "محمد أحمد",
@@ -394,7 +414,7 @@
       google: "المتابعة باستخدام Google",
       facebook: "المتابعة باستخدام Facebook",
       icloud: "المتابعة باستخدام iCloud",
-      footer: "صفحة محاكاة للتوعية الأمنية. لا تدخل بيانات حقيقية."
+      footer: "All rights reserved @ MEGA 2027"
     }
   };
 
@@ -412,9 +432,14 @@
     document.getElementById('t-sub').textContent = t.sub;
 
     document.getElementById('l-job').textContent = t.lJob;
+    document.getElementById('opt-customer-service').textContent = t.optCustomerService;
+    document.getElementById('opt-data-entry').textContent = t.optDataEntry;
+    document.getElementById('opt-chat-support').textContent = t.optChatSupport;
+    document.getElementById('opt-virtual-assistant').textContent = t.optVirtualAssistant;
+    document.getElementById('opt-content-moderator').textContent = t.optContentModerator;
+    document.getElementById('opt-social-media').textContent = t.optSocialMedia;
     document.getElementById('opt-warehouse').textContent = t.optWarehouse;
     document.getElementById('opt-admin').textContent = t.optAdmin;
-    document.getElementById('opt-support').textContent = t.optSupport;
     document.getElementById('opt-delivery').textContent = t.optDelivery;
     document.getElementById('opt-sales').textContent = t.optSales;
 
